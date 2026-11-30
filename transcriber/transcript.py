@@ -1,10 +1,15 @@
 """Transcript fetchers.
 
 Order: youtube-transcript-api (English tracks, a few retries), then yt-dlp
-English captions, then Supadata when SUPADATA_API_KEY is set. Auto-dubbed
-non-English tracks are rejected. Webshare rotating residential proxies are
-used when WEBSHARE_PROXY_USERNAME and WEBSHARE_PROXY_PASSWORD are set;
-otherwise YOUTUBE_PROXY is an optional generic HTTP proxy.
+English captions (default client, then android/tv clients when the web client
+is bot-checked), then hosted transcript APIs, then Supadata when
+SUPADATA_API_KEY is set. Auto-dubbed non-English tracks are rejected.
+Webshare rotating residential proxies are used when WEBSHARE_PROXY_USERNAME
+and WEBSHARE_PROXY_PASSWORD are set; otherwise YOUTUBE_PROXY is an optional
+generic HTTP proxy.
+
+Player clients and hosted endpoints come from the environment. Nothing here
+embeds an API key.
 """
 
 from __future__ import annotations
@@ -16,7 +21,7 @@ from http.cookiejar import MozillaCookieJar
 from pathlib import Path
 
 from transcriber.config import RuntimeEnv
-from transcriber.http import get_bytes
+from transcriber.http import HttpError, get_bytes
 from transcriber.language import accept_transcript, english_rank, is_english_code
 from transcriber.models import Segment, TranscriptResult
 
@@ -249,32 +254,43 @@ def _prefer_format(formats: list, lang: str) -> dict:
     return chosen
 
 
-def _fetch_ytdlp(video_id: str, env: RuntimeEnv) -> TranscriptResult:
-    import yt_dlp
+def player_client_names(env: RuntimeEnv) -> list[str | None]:
+    """yt-dlp player clients. None is the library default (web, plus cookies)."""
+    names = env.youtube_player_clients or ("default",)
+    clients: list[str | None] = []
+    for name in names:
+        cleaned = str(name).strip()
+        if not cleaned or cleaned.casefold() in {"default", "web"}:
+            clients.append(None)
+        else:
+            clients.append(cleaned)
+    return clients or [None]
 
-    url = f"https://www.youtube.com/watch?v={video_id}"
+
+def ytdlp_options(env: RuntimeEnv, client: str | None, *, skip_download: bool) -> dict:
+    """Shared yt-dlp options for captions and for the frame downloader."""
     opts: dict = {
-        "skip_download": True,
         "quiet": True,
         "no_warnings": True,
         "socket_timeout": 30,
         "retries": 1,
         "noplaylist": True,
         "logger": _SilentLogger(),
+        "skip_download": skip_download,
     }
+    if skip_download:
+        opts["ignore_no_formats_error"] = True
     proxy = proxy_url(env)
     if proxy:
         opts["proxy"] = proxy
     if env.cookies_file:
         opts["cookiefile"] = env.cookies_file
-    try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            info = ydl.extract_info(url, download=False)
-    except Exception as exc:
-        message = _short_error(exc)
-        if "429" in message:
-            raise TranscriptFailure("HTTP 429") from exc
-        raise TranscriptFailure(message) from exc
+    if client:
+        opts["extractor_args"] = {"youtube": {"player_client": [client]}}
+    return opts
+
+
+def _segments_from_ytdlp_info(info: dict, env: RuntimeEnv) -> tuple[list[Segment], str]:
     picked = _pick_caption_track(info.get("subtitles") or {}) or _pick_caption_track(
         info.get("automatic_captions") or {}
     )
@@ -284,19 +300,140 @@ def _fetch_ytdlp(video_id: str, env: RuntimeEnv) -> TranscriptResult:
     if not formats:
         raise TranscriptFailure("English track had no caption URL")
     chosen = _prefer_format(formats, lang)
-    raw = get_bytes(chosen["url"], timeout=45, proxy=proxy)
+    try:
+        raw = get_bytes(chosen["url"], timeout=45, proxy=proxy_url(env))
+    except HttpError as exc:
+        if exc.status == 429:
+            raise TranscriptFailure("HTTP 429") from exc
+        raise TranscriptFailure(_short_error(exc)) from exc
     body = raw.decode("utf-8", "replace")
     ext = str(chosen.get("ext") or "")
     segments = parse_json3(body) if "json" in ext else parse_vtt(body)
     if not segments:
         raise TranscriptFailure("English captions were empty")
-    duration = info.get("duration")
+    return segments, lang
+
+
+def _fetch_ytdlp(video_id: str, env: RuntimeEnv) -> TranscriptResult:
+    import yt_dlp
+
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    errors: list[str] = []
+    for client in player_client_names(env):
+        label = client or "default"
+        try:
+            with yt_dlp.YoutubeDL(ytdlp_options(env, client, skip_download=True)) as ydl:
+                info = ydl.extract_info(url, download=False)
+            segments, lang = _segments_from_ytdlp_info(info, env)
+        except TranscriptFailure as exc:
+            errors.append(f"{label}: {exc}")
+            continue
+        except Exception as exc:
+            errors.append(f"{label}: {_short_error(exc)}")
+            continue
+        duration = info.get("duration")
+        source = "yt-dlp" if client is None else f"yt-dlp:{client}"
+        return _result(
+            segments,
+            lang,
+            source,
+            int(duration) if isinstance(duration, (int, float)) else duration_from(segments),
+        )
+    raise TranscriptFailure("; ".join(errors) or "all player clients failed")
+
+
+def _as_seconds(value: float) -> float:
+    """Hosted APIs mix seconds and milliseconds. Large numbers are milliseconds."""
+    if value > 1000:
+        return value / 1000.0
+    return value
+
+
+def _fetch_youtubegpt(video_id: str, env: RuntimeEnv) -> TranscriptResult:
+    from urllib.parse import urlencode
+
+    if not env.youtubegpt_url:
+        raise TranscriptFailure("hosted URL unset")
+    query = urlencode({"v": video_id, "format": "json", "lang": "en"})
+    url = f"{env.youtubegpt_url}?{query}"
+    try:
+        raw = get_bytes(url, timeout=180, proxy=proxy_url(env))
+    except HttpError as exc:
+        raise TranscriptFailure(_short_error(exc)) from exc
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except json.JSONDecodeError as exc:
+        raise TranscriptFailure("non-JSON response") from exc
+    if not isinstance(data, dict) or not data.get("ok"):
+        code = data.get("code") or data.get("message") if isinstance(data, dict) else "not ok"
+        raise TranscriptFailure(str(code or "not ok"))
+    segments: list[Segment] = []
+    for chunk in data.get("segments") or []:
+        if not isinstance(chunk, dict):
+            continue
+        text = str(chunk.get("text") or "").strip()
+        if not text:
+            continue
+        start = _as_seconds(float(chunk.get("start") or 0))
+        duration = _as_seconds(float(chunk.get("duration") or 0))
+        segments.append(Segment(start, duration, text))
+    if not segments:
+        raise TranscriptFailure("empty segments")
+    track = data.get("track") or {}
+    lang = str(track.get("language") or "en")
+    video = data.get("video") or {}
+    duration = video.get("durationSeconds")
     return _result(
         segments,
         lang,
-        "yt-dlp",
+        "youtubegpt",
         int(duration) if isinstance(duration, (int, float)) else duration_from(segments),
     )
+
+
+def _fetch_ytconverter(video_id: str, env: RuntimeEnv) -> TranscriptResult:
+    from urllib.parse import urlencode
+
+    if not env.ytconverter_url:
+        raise TranscriptFailure("hosted URL unset")
+    query = urlencode(
+        {
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "format": "json",
+            "lang": "en",
+        }
+    )
+    url = f"{env.ytconverter_url}?{query}"
+    try:
+        raw = get_bytes(url, timeout=180, proxy=proxy_url(env))
+    except HttpError as exc:
+        raise TranscriptFailure(_short_error(exc)) from exc
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except json.JSONDecodeError as exc:
+        raise TranscriptFailure("non-JSON response") from exc
+    if isinstance(data, dict) and data.get("error"):
+        err = data["error"] if isinstance(data["error"], dict) else {"message": data["error"]}
+        raise TranscriptFailure(str(err.get("code") or err.get("message") or "error"))
+    rows = []
+    if isinstance(data, dict):
+        rows = data.get("segments") or data.get("transcript") or []
+    if not rows:
+        raise TranscriptFailure("no segments in response")
+    segments: list[Segment] = []
+    for chunk in rows:
+        if not isinstance(chunk, dict):
+            continue
+        text = str(chunk.get("text") or "").strip()
+        if not text:
+            continue
+        start = chunk.get("start", chunk.get("offset", 0)) or 0
+        start = _as_seconds(float(start))
+        duration = float(chunk.get("duration") or 0)
+        segments.append(Segment(start, duration, text))
+    if not segments:
+        raise TranscriptFailure("empty segments")
+    return _result(segments, "en", "ytconverter", duration_from(segments))
 
 
 def _supadata_segments(data: dict) -> tuple[list[Segment], str]:
@@ -365,14 +502,25 @@ def _fetch_supadata(video_id: str, env: RuntimeEnv) -> TranscriptResult:
     return _result(segments, lang or "en", "supadata", duration_from(segments))
 
 
+def _enabled_hosted(env: RuntimeEnv) -> tuple[tuple[str, object], ...]:
+    enabled = {name.casefold() for name in env.hosted_fallbacks}
+    methods = []
+    if "youtubegpt" in enabled and env.youtubegpt_url:
+        methods.append(("youtubegpt", _fetch_youtubegpt))
+    if "ytconverter" in enabled and env.ytconverter_url:
+        methods.append(("ytconverter", _fetch_ytconverter))
+    return tuple(methods)
+
+
 def fetch_transcript(video_id: str, env: RuntimeEnv) -> TranscriptResult:
     errors: list[str] = []
-    methods = (
+    methods = [
         ("youtube-transcript-api", _fetch_api),
         ("yt-dlp", _fetch_ytdlp),
-    )
+        *_enabled_hosted(env),
+    ]
     if env.supadata_api_key:
-        methods = methods + (("supadata", _fetch_supadata),)
+        methods.append(("supadata", _fetch_supadata))
     for name, func in methods:
         try:
             return func(video_id, env)

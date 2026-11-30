@@ -4,7 +4,7 @@ Transcriber watches a short list of VC, tech, and AI YouTube channels, summarize
 
 The digest is organized by theme, not by episode. When two shows make the same point, it is stated once and both shows are credited. A point already covered in the last 7 days is omitted unless a number or conclusion actually changed. After the themes, each video gets a single line: title, link, channel, guests, and only what was unique to that episode.
 
-Per-video notes (TL;DR, takeaways, claims with timestamps, people and companies, why it matters) are stored on the video record in `state/seen.json`. The transcript text is held in memory only long enough to summarize, then discarded. The digest is the thing to read.
+Per-video notes (TL;DR, takeaways, claims with timestamps, people and companies, why it matters) are stored on the video record in `state/seen.json`. The transcript text is held in memory only long enough to summarize, then discarded. A box run can opt in and write that text to a gitignored folder for the local digest assistant. The digest is the thing to read. GitHub Actions never writes it.
 
 ## Channels
 
@@ -56,7 +56,11 @@ Without a key, `transcriber run` still fetches each transcript, records the vide
 transcriber init --hours 48
 transcriber run --since 72 --limit 10
 transcriber run --no-summarize
+transcriber run --no-summarize --save-transcripts
+transcriber run --no-summarize --save-transcripts --frames
 transcriber video "https://www.youtube.com/watch?v=VIDEO_ID"
+transcriber link-transcripts
+transcriber pdf digests/2026-11-30.md
 ```
 
 `init` reads each enabled feed and marks current videos as seen, except those published in the last N hours (default `init_lookback_hours`, 48). The next `run` then picks up only that recent window instead of the whole feed. Shorts are marked skipped. Videos that were already transcribed or summarized are left alone.
@@ -64,6 +68,12 @@ transcriber video "https://www.youtube.com/watch?v=VIDEO_ID"
 `run` is idempotent. A video that was summarized is not fetched again. A video that was fetched but not summarized is fetched again on a later run, because the transcript text is not kept. A failed fetch is retried on later runs, up to 8 attempts or 7 days from the first failure, whichever comes first. `--since` limits the feed to a publish window. `--limit` caps how many videos are processed, newest first, with retries after new uploads. A lock file at `state/transcriber.lock` stops two runs from writing state at the same time.
 
 `video` does one URL (`watch`, `youtu.be`, `shorts`, `embed`, or a raw 11-character id) and appends it to today's digest.
+
+`--save-transcripts` writes each transcript to `transcripts/<channel-slug>/<YYYY-MM-DD>-<videoId>.md`. That directory is gitignored. Without the flag (the GitHub Actions default) nothing under `transcripts/` is written, and a later summary retry fetches the captions again. `--frames` implies `--save-transcripts`. It downloads a modest video-only file, keeps a handful of stills, and deletes the download. A failed download does not fail the transcript.
+
+`link-transcripts` points `state/seen.json` at transcript files that are already on disk. It does not fetch.
+
+`pdf` reads a digest markdown file and writes `digests/YYYY-MM-DD.pdf` next to it (or `-o`). The PDF is gitignored. Wording is copied from the markdown. YouTube links stay clickable. Frames, when a manifest exists, sit under the section they illustrate.
 
 Add `--config path/to/config.yaml` if the file is not in the working directory. Paths in the config are relative to the config file.
 
@@ -73,7 +83,7 @@ Add `--config path/to/config.yaml` if the file is not in the working directory. 
 - `state/seen.json` — video id, status, errors, retry counts, and the per-video summary when summarization succeeds. This is what makes reruns safe. The summary is the TL;DR, takeaways, claims, people, and why it matters. The transcript text is not stored.
 - `state/covered_topics.json` — topics actually printed in a digest (`topic`, `key_points`, `date`, `sources`, `numbers`). Matching uses the last 7 days (`dedupe_window_days`). Records older than 30 days are dropped.
 
-Transcript text is not written to disk. `transcripts/` is gitignored so a stray local file cannot be committed.
+Transcript text is not written to disk unless `--save-transcripts` is set (or `save_transcripts: true` in the config, which the committed config leaves false). `transcripts/`, `*.frames/`, and `digests/*.pdf` are gitignored so a box artifact cannot be committed. The Actions workflow only runs `git add digests state`.
 
 Both JSON files are committed on purpose so GitHub Actions remembers what it has already covered.
 
@@ -104,8 +114,9 @@ Theme clustering is lexical (token overlap on the short topic labels and atomic 
 For each video, in order:
 
 1. `youtube-transcript-api`, English tracks only (`en-orig`, then `en`, then other `en-*`). Manual captions are preferred to auto-captions. The library retries blocked requests when a Webshare proxy is configured; otherwise Transcriber retries three times. It never asks YouTube to translate a non-English track.
-2. `yt-dlp` English captions, including auto-captions, using the same proxy and an optional cookies file. `en-orig` wins over a dubbed English track.
-3. [Supadata](https://supadata.ai/) when `SUPADATA_API_KEY` is set. Default mode is `native` (existing captions only). Set `SUPADATA_MODE=auto` or `generate` if you explicitly want their paid AI transcript.
+2. `yt-dlp` English captions, including auto-captions, using the same proxy and an optional cookies file. `en-orig` wins over a dubbed English track. If the default client is bot-checked, the same request is retried with the android, android_sdkless, tv_embedded, and mediaconnect player clients. Override the list with `YOUTUBE_PLAYER_CLIENTS` (comma-separated; `default` is the normal web client).
+3. Hosted transcript APIs, [YouTubeGPT](https://youtubegpt.ai/) then [YouTube Text Converter](https://youtubetextconverter.com/), when the earlier steps return nothing. They are public endpoints, not keyed. Set `TRANSCRIPT_HOSTED_FALLBACKS=off` to skip them, or name just one (`youtubegpt` or `ytconverter`). `YOUTUBEGPT_TRANSCRIPT_URL` and `YTCONVERTER_TRANSCRIPT_URL` replace the default URLs.
+4. [Supadata](https://supadata.ai/) when `SUPADATA_API_KEY` is set. Default mode is `native` (existing captions only). Set `SUPADATA_MODE=auto` or `generate` if you explicitly want their paid AI transcript.
 
 Any result whose language code is not English, or whose text does not read as English, is rejected. That is what drops TBPN auto-dubs that come back as another language. A failure on one video is stored and the run continues. The next run retries it until the cap above.
 
@@ -116,7 +127,44 @@ Proxy, first match wins:
 
 `YOUTUBE_COOKIES_FILE` is a Netscape cookies file passed to yt-dlp and to the transcript API session. On GitHub Actions the same material can be provided as the `YOUTUBE_COOKIES` secret; the workflow writes it to a temp file. Cookies help for a while and can get the Google account banned. Prefer the residential proxy.
 
-Audio download plus a local Whisper model is not wired up. From a datacenter address the download itself is usually bot-checked, and the model is a large extra dependency. Webshare, then Supadata, are the supported ways through that block.
+Audio download plus a local Whisper model is not wired up. From a datacenter address the download itself is usually bot-checked, and the model is a large extra dependency. Webshare, then Supadata, are the supported ways through that block. `--frames` does download the picture (no audio, height capped at 480, file capped at 200MB) and deletes it after the stills are chosen. That path is for the box, behind the flag, and a failed download is ignored.
+
+## Box
+
+The persistent Linux box runs the fetch. An assistant reads the saved transcripts and writes the caveman digest. GitHub Actions is unchanged: it does not pass `--save-transcripts` or `--frames`, and it does not commit transcript text.
+
+Daily, from the repo root, with the venv activated by the script:
+
+```bash
+./run_daily.sh
+./run_daily.sh --limit 20 --since 72   # extra args are forwarded
+./run_daily.sh --frames                # also save stills
+```
+
+`./run_daily.sh` runs `transcriber run --no-summarize --save-transcripts` (default `--limit 20`). It prints a JSON summary and copies it to `local/last_run.json`. `ready_for_digest` is every transcribed video not yet marked. Logs live in `local/logs/` and are deleted after 30 days.
+
+The assistant reads `transcripts/<channel-slug>/<YYYY-MM-DD>-<videoId>.md` and, when `--frames` was used, `transcripts/<channel-slug>/<YYYY-MM-DD>-<videoId>.frames/manifest.json` plus the JPGs next to it. It writes `digests/YYYY-MM-DD.md` (Overview, themed sections, a `Why it matters` line, then a Videos list). Then:
+
+```bash
+./run_daily.sh --mark-digested VIDEO_ID [VIDEO_ID ...]
+transcriber pdf digests/YYYY-MM-DD.md
+```
+
+The PDF lands at `digests/YYYY-MM-DD.pdf`. It needs `fpdf2` from the venv and the Liberation fonts shipped in the package. It does not need LibreOffice or another system install. ffmpeg is only required for `--frames`.
+
+Frame selection uses ffmpeg scene detection, drops near-duplicates and talking-head frames, and keeps at most 8 stills (default 6). If `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is set, that provider scores and captions the frames (`LLM_VISION_MODEL` overrides the model; otherwise `LLM_MODEL` or the usual vision-capable default). With no key, heuristics do the same job. Stills are captioned in the PDF with the video title and timestamp.
+
+`local/digested.json`, `local/last_run.json`, and `local/logs/` are gitignored.
+
+### Moving a box that is still on ca18eb1
+
+Transcript files already on disk use the same paths and the same markdown shape, so they do not need to be rewritten. If `state/seen.json` no longer has `transcript_path` (the GitHub copy after PR #2 does not), one command puts the paths back:
+
+```bash
+transcriber link-transcripts
+```
+
+Drop the old uncommitted `transcriber/transcript.py` and `run_daily.sh` when you merge; both behaviors are in this tree. `pip install -e .` picks up `fpdf2`. Leave `save_transcripts` false in the shared `config.yaml`. The shell script turns saving on for the box only.
 
 ## GitHub Actions
 
@@ -155,7 +203,7 @@ Repository variables (not secrets):
 pytest
 ```
 
-Covers RSS parsing (including Shorts), seen-state and the retry cap, chunking of a long transcript, English rejection, and theme dedupe against the 7-day covered-topics store. The tests do not call YouTube or an LLM.
+Covers RSS parsing (including Shorts), seen-state and the retry cap, chunking of a long transcript, English rejection, theme dedupe, the `--save-transcripts` flag, yt-dlp client fallbacks, frame selection with the download mocked, and PDF rendering of the sample digest. The tests do not call YouTube or an LLM.
 
 ## What was verified from this environment
 

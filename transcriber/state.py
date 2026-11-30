@@ -3,9 +3,9 @@
 A video is fetched at most `max_retry_runs` times and only within
 `max_retry_days` of the first failure. A summarized video is not fetched
 again. A video whose transcript was fetched but not summarized is fetched
-again on a later run, because the transcript text is not stored. Init marks
-everything already on the feed as seen except videos published inside the
-lookback window.
+again on a later run when transcript text is not stored. A box run that opts
+in to local files can read the saved transcript instead. Init marks everything
+already on the feed as seen except videos published inside the lookback window.
 """
 
 from __future__ import annotations
@@ -76,6 +76,7 @@ def action_for(
     max_days: int,
     summarize: bool,
     has_llm: bool,
+    missing_local_transcript: bool = False,
 ) -> Action:
     if record is None:
         return Action.FETCH
@@ -93,6 +94,8 @@ def action_for(
             return Action.ABANDON
         return Action.FETCH
     if status in {"transcribed", "summarized"}:
+        if missing_local_transcript:
+            return Action.FETCH
         summary_status = record.get("summary_status")
         if not summarize or summary_status == "ok" or status == "summarized":
             return Action.SKIP

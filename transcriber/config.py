@@ -38,6 +38,11 @@ class Settings:
     chunk_chars: int = 12000
     chunk_overlap: int = 500
     config_path: Path | None = None
+    save_transcripts: bool = False
+    transcripts_dir: Path | None = None
+    extract_frames: bool = False
+    max_frames: int = 6
+    frame_height: int = 480
 
     def enabled_channels(self) -> list[Channel]:
         return [channel for channel in self.channels if channel.enabled]
@@ -56,6 +61,17 @@ class RuntimeEnv:
     webshare_locations: list[str] = field(default_factory=list)
     supadata_api_key: str = ""
     supadata_mode: str = "native"
+    youtube_player_clients: tuple[str, ...] = (
+        "default",
+        "android",
+        "android_sdkless",
+        "tv_embedded",
+        "mediaconnect",
+    )
+    hosted_fallbacks: tuple[str, ...] = ("youtubegpt", "ytconverter")
+    youtubegpt_url: str = "https://youtubegpt.ai/api/transcript"
+    ytconverter_url: str = "https://youtubetextconverter.com/api/public/v1/transcript"
+    vision_model: str = ""
 
     def has_llm(self) -> bool:
         provider = self.llm_provider.lower().strip()
@@ -66,6 +82,33 @@ class RuntimeEnv:
         if provider:
             return False
         return bool(self.openai_api_key or self.anthropic_api_key)
+
+
+def _as_bool(value, default: bool) -> bool:
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _clamp_frames(value) -> int:
+    if value is None or value == "":
+        return 6
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return 6
+    return max(1, min(8, number))
+
+
+def _csv_tuple(value: str, default: tuple[str, ...], *, allow_off: bool) -> tuple[str, ...]:
+    raw = value.strip()
+    if not raw:
+        return default
+    if allow_off and raw.lower() in {"0", "off", "none", "false"}:
+        return ()
+    return tuple(part.strip() for part in raw.split(",") if part.strip())
 
 
 def _resolve(base: Path, value: str) -> Path:
@@ -118,6 +161,11 @@ def load_config(path: str | Path) -> Settings:
         chunk_chars=int(raw.get("chunk_chars") or 12000),
         chunk_overlap=int(raw.get("chunk_overlap") or 500),
         config_path=config_path,
+        save_transcripts=_as_bool(raw.get("save_transcripts"), False),
+        transcripts_dir=_resolve(base, str(raw.get("transcripts_dir") or "transcripts")),
+        extract_frames=_as_bool(raw.get("extract_frames"), False),
+        max_frames=_clamp_frames(raw.get("max_frames")),
+        frame_height=int(raw.get("frame_height") or 480),
     )
 
 
@@ -130,6 +178,16 @@ def load_runtime_env() -> RuntimeEnv:
     mode = os.environ.get("SUPADATA_MODE", "native").strip().lower() or "native"
     if mode not in {"native", "auto", "generate"}:
         mode = "native"
+    clients = _csv_tuple(
+        os.environ.get("YOUTUBE_PLAYER_CLIENTS", ""),
+        ("default", "android", "android_sdkless", "tv_embedded", "mediaconnect"),
+        allow_off=False,
+    )
+    hosted = _csv_tuple(
+        os.environ.get("TRANSCRIPT_HOSTED_FALLBACKS", ""),
+        ("youtubegpt", "ytconverter"),
+        allow_off=True,
+    )
     return RuntimeEnv(
         llm_provider=os.environ.get("LLM_PROVIDER", "").strip(),
         llm_model=os.environ.get("LLM_MODEL", "").strip(),
@@ -142,4 +200,14 @@ def load_runtime_env() -> RuntimeEnv:
         webshare_locations=locations,
         supadata_api_key=os.environ.get("SUPADATA_API_KEY", "").strip(),
         supadata_mode=mode,
+        youtube_player_clients=clients,
+        hosted_fallbacks=hosted,
+        youtubegpt_url=os.environ.get(
+            "YOUTUBEGPT_TRANSCRIPT_URL", "https://youtubegpt.ai/api/transcript"
+        ).strip(),
+        ytconverter_url=os.environ.get(
+            "YTCONVERTER_TRANSCRIPT_URL",
+            "https://youtubetextconverter.com/api/public/v1/transcript",
+        ).strip(),
+        vision_model=os.environ.get("LLM_VISION_MODEL", "").strip(),
     )

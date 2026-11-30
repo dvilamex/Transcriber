@@ -2,7 +2,7 @@
 
 LLM_PROVIDER=openai|anthropic, LLM_MODEL overrides the default model.
 If neither OPENAI_API_KEY nor ANTHROPIC_API_KEY is set, the caller skips
-summarization. Transcript text is not written to disk.
+summarization. Transcript text stays in memory unless the box save flag is on.
 """
 
 from __future__ import annotations
