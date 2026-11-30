@@ -16,5 +16,14 @@ cookies.txt
 state/transcriber.lock
 state/*.json.tmp
 
-# Transcript text is not stored. Ignore a stray local write so it cannot be committed.
+# Transcript text is not stored on GitHub. The box may opt in and write here.
 transcripts/
+*.frames/
+
+# Rendered digest PDFs. The markdown digest is what gets committed.
+digests/*.pdf
+
+# Box run logs and the digest ledger. Not part of the shared state.
+local/logs/
+local/last_run.json
+local/digested.json

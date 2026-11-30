@@ -17,16 +17,20 @@ dependencies = [
   "yt-dlp>=2024.8.6",
   "openai>=1.40.0",
   "anthropic>=0.39.0",
+  "fpdf2>=2.8.2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "pypdf>=5.0"]
 
 [project.scripts]
 transcriber = "transcriber.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["transcriber*"]
+
+[tool.setuptools.package-data]
+transcriber = ["fonts/*.ttf", "fonts/OFL.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

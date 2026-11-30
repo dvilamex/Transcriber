@@ -32,6 +32,13 @@ from transcriber.topics import (
 from transcriber.transcript import TranscriptError, cookies_path_ok, fetch_transcript
 from transcriber.digest import write_digest
 from transcriber.http import get_bytes
+from transcriber.render import (
+    find_transcript,
+    parse_transcript_segments,
+    render_transcript,
+    transcript_filename,
+    video_id_from_stem,
+)
 
 log = logging.getLogger("transcriber")
 MEXICO_CITY = ZoneInfo("America/Mexico_City")
@@ -89,14 +96,19 @@ def run_pipeline(
     since_hours: float | None = None,
     limit: int | None = None,
     summarize: bool = True,
+    save_transcripts: bool | None = None,
+    extract_frames: bool | None = None,
 ) -> int:
     cookies_path_ok(env)
     llm = _llm(env, summarize)
+    save, frames = _local_flags(settings, save_transcripts, extract_frames)
     now = datetime.now(timezone.utc)
     failures = 0
     with RunLock(settings.lock_file):
         state = load_state(settings.state_file)
-        candidates, rss_failures = _collect(settings, state, now, since_hours, summarize, llm is not None)
+        candidates, rss_failures = _collect(
+            settings, state, now, since_hours, summarize, llm is not None, save
+        )
         if limit is not None:
             candidates = candidates[:limit]
         if not candidates:
@@ -106,7 +118,9 @@ def run_pipeline(
         produced = []
         for video, action in candidates:
             try:
-                item = _process_video(settings, env, state, video, action, llm, summarize, now)
+                item = _process_video(
+                    settings, env, state, video, action, llm, summarize, now, save, frames
+                )
                 produced.append(item)
                 if item.get("summary_failed"):
                     failures += 1
@@ -125,7 +139,7 @@ def run_pipeline(
                 log.warning("failed %s: %s", video.video_id, message)
             save_state(settings.state_file, state)
         if produced:
-            _write_run_digest(settings, produced, now)
+            _write_run_digest(settings, produced, now, summarize=summarize)
             save_state(settings.state_file, state)
     log.info("run finished: %s processed, %s failed", len(produced), failures)
     return 1 if failures or rss_failures else 0
@@ -137,12 +151,15 @@ def process_video_url(
     url: str,
     *,
     summarize: bool = True,
+    save_transcripts: bool | None = None,
+    extract_frames: bool | None = None,
 ) -> int:
     from transcriber.urls import parse_video_id
 
     cookies_path_ok(env)
     video_id = parse_video_id(url)
     llm = _llm(env, summarize)
+    save, frames = _local_flags(settings, save_transcripts, extract_frames)
     now = datetime.now(timezone.utc)
     meta = _oembed(video_id)
     channel_name = str(meta.get("author_name") or "YouTube")
@@ -161,7 +178,9 @@ def process_video_url(
     with RunLock(settings.lock_file):
         state = load_state(settings.state_file)
         try:
-            item = _process_video(settings, env, state, video, Action.FETCH, llm, summarize, now)
+            item = _process_video(
+                settings, env, state, video, Action.FETCH, llm, summarize, now, save, frames
+            )
         except (TranscriptError, SummaryError, OSError) as exc:
             message = _redact(str(exc), env)
             state["videos"][video.video_id] = mark_failure(
@@ -175,10 +194,52 @@ def process_video_url(
             save_state(settings.state_file, state)
             log.error("%s", message)
             return 1
-        _write_run_digest(settings, [item], now)
+        _write_run_digest(settings, [item], now, summarize=summarize)
         save_state(settings.state_file, state)
     log.info("processed %s (%s)", video.video_id, video.title)
     return 1 if item.get("summary_failed") else 0
+
+
+def transcripts_root(settings: Settings) -> Path:
+    if settings.transcripts_dir is not None:
+        return settings.transcripts_dir
+    base = settings.config_path.parent if settings.config_path else Path(".")
+    return base / "transcripts"
+
+
+def _local_flags(
+    settings: Settings,
+    save_transcripts: bool | None,
+    extract_frames: bool | None,
+) -> tuple[bool, bool]:
+    save = settings.save_transcripts if save_transcripts is None else bool(save_transcripts)
+    frames = settings.extract_frames if extract_frames is None else bool(extract_frames)
+    if frames:
+        save = True
+    return save, frames
+
+
+def link_transcripts(settings: Settings) -> int:
+    """Point seen.json at transcript files already on disk. Does not fetch."""
+    root = transcripts_root(settings)
+    linked = 0
+    with RunLock(settings.lock_file):
+        state = load_state(settings.state_file)
+        if root.is_dir():
+            for path in sorted(root.glob("**/*.md")):
+                video_id = video_id_from_stem(path.stem)
+                if not video_id:
+                    continue
+                record = state["videos"].get(video_id)
+                if not record:
+                    continue
+                relative = str(path.relative_to(root))
+                if record.get("transcript_path") != relative:
+                    record["transcript_path"] = relative
+                    linked += 1
+        save_state(settings.state_file, state)
+    log.info("linked %s transcript file(s) under %s", linked, root)
+    return 0
 
 
 def _llm(env: RuntimeEnv, summarize: bool):
@@ -223,7 +284,7 @@ def _redact(message: str, env: RuntimeEnv) -> str:
     return redacted
 
 
-def _collect(settings, state, now, since_hours, summarize, has_llm):
+def _collect(settings, state, now, since_hours, summarize, has_llm, save_transcripts):
     found = []
     rss_failures = 0
     cutoff = None
@@ -248,6 +309,16 @@ def _collect(settings, state, now, since_hours, summarize, has_llm):
                     published = published.replace(tzinfo=timezone.utc)
                 if published < cutoff and not (record and record.get("status") == "failed"):
                     continue
+            missing_local = False
+            if save_transcripts and record and record.get("status") in {"transcribed", "summarized"}:
+                existing = find_transcript(transcripts_root(settings), video.video_id, record)
+                if existing is not None:
+                    relative = str(existing.relative_to(transcripts_root(settings)))
+                    if record.get("transcript_path") != relative:
+                        record["transcript_path"] = relative
+                        state["videos"][video.video_id] = record
+                else:
+                    missing_local = True
             decision = action_for(
                 record,
                 now=now,
@@ -255,6 +326,7 @@ def _collect(settings, state, now, since_hours, summarize, has_llm):
                 max_days=settings.max_retry_days,
                 summarize=summarize,
                 has_llm=has_llm,
+                missing_local_transcript=missing_local,
             )
             if decision == Action.ABANDON:
                 record = dict(record or {})
@@ -277,21 +349,46 @@ def _collect(settings, state, now, since_hours, summarize, has_llm):
     return [(video, decision) for _retry, _stamp, video, decision in found], rss_failures
 
 
-def _process_video(settings, env, state, video: Video, action: Action, llm, summarize: bool, now: datetime):
-    """Fetch a transcript into memory, summarize it, and keep the summary.
+def _process_video(
+    settings,
+    env,
+    state,
+    video: Video,
+    action: Action,
+    llm,
+    summarize: bool,
+    now: datetime,
+    save_transcripts: bool,
+    extract_frames: bool,
+):
+    """Fetch a transcript, optionally keep a gitignored copy, and summarize.
 
-    Transcript text is not written to disk. A later summary retry (action
-    ``summarize``) fetches the captions again instead of reading a file.
+    GitHub Actions leaves ``save_transcripts`` false, so transcript text is not
+    written and a later summary retry fetches captions again. A box run that
+    saves the file reads it back instead of downloading it twice.
     """
     record = dict(state["videos"].get(video.video_id) or {})
-    fetched = fetch_transcript(video.video_id, env)
-    segments = fetched.segments
-    source = fetched.source
-    language = fetched.language_code
-    duration = fetched.duration_seconds
+    segments = None
+    source = record.get("transcript_source") or ""
+    language = record.get("language") or ""
+    duration = record.get("duration_seconds")
+    existing = None
+    if save_transcripts:
+        existing = find_transcript(transcripts_root(settings), video.video_id, record)
+    if action == Action.SUMMARIZE and existing is not None:
+        segments = parse_transcript_segments(existing.read_text(encoding="utf-8"))
+    if not segments:
+        fetched = fetch_transcript(video.video_id, env)
+        segments = fetched.segments
+        source = fetched.source
+        language = fetched.language_code
+        duration = fetched.duration_seconds
     summary = None
     summary_failed = False
-    if summarize and llm is not None:
+    summary_note = ""
+    summary_status = "skipped"
+    already_summarized = record.get("summary_status") == "ok"
+    if summarize and llm is not None and not already_summarized:
         try:
             summary = summarize_transcript(
                 segments,
@@ -310,12 +407,37 @@ def _process_video(settings, env, state, video: Video, action: Action, llm, summ
             record["summary_attempts"] = attempts
             record["summary_error"] = message
             record["summary_first_failed_at"] = record.get("summary_first_failed_at") or now.isoformat()
+            summary_note = f"Summary failed and will be retried: {message}"
             log.warning("summary failed for %s: %s", video.video_id, message)
+    elif already_summarized:
+        summary_status = "ok"
+    elif summarize:
+        summary_note = "Summary skipped (no LLM API key)."
     else:
-        summary_status = "skipped"
+        summary_note = "Summary skipped (--no-summarize)."
 
     status = "summarized" if summary_status == "ok" else "transcribed"
-    record.pop("transcript_path", None)
+    if save_transcripts:
+        relative_path = transcript_filename(video)
+        target = transcripts_root(settings) / relative_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            render_transcript(
+                video,
+                segments,
+                source=source,
+                language_code=language,
+                duration_seconds=duration,
+                summary=summary or (Summary.from_dict(record.get("summary")) if summary_status == "ok" else None),
+                summary_note=summary_note,
+            ),
+            encoding="utf-8",
+        )
+        record["transcript_path"] = relative_path
+        if extract_frames:
+            _save_frames(settings, env, video, target)
+    else:
+        record.pop("transcript_path", None)
     record.update(
         {
             "video_id": video.video_id,
@@ -346,8 +468,30 @@ def _process_video(settings, env, state, video: Video, action: Action, llm, summ
     }
 
 
-def _write_run_digest(settings: Settings, produced: list[dict], now: datetime) -> None:
+def _save_frames(settings: Settings, env: RuntimeEnv, video: Video, transcript_path: Path) -> None:
+    try:
+        from transcriber.frames import extract_video_frames
+
+        manifest = extract_video_frames(
+            video,
+            env,
+            transcript_path,
+            max_frames=settings.max_frames,
+            height=settings.frame_height,
+        )
+        log.info("frames %s -> %s", video.video_id, manifest)
+    except Exception as exc:
+        log.warning("frames skipped for %s: %s", video.video_id, _redact(str(exc), env))
+
+
+def _write_run_digest(settings: Settings, produced: list[dict], now: datetime, *, summarize: bool = True) -> None:
     day = local_today(now)
+    path = settings.digests_dir / f"{day.isoformat()}.md"
+    # The box run (--no-summarize) must not append a stub "## Episodes" onto a
+    # digest the assistant already wrote. Create the file only when it is absent.
+    if path.exists() and not summarize:
+        log.info("digest %s already exists; leaving it unchanged", path)
+        return
     episodes = [
         EpisodeInput(
             video_id=item["video"].video_id,
@@ -361,7 +505,6 @@ def _write_run_digest(settings: Settings, produced: list[dict], now: datetime) -
     ]
     covered = load_covered(settings.covered_topics_file)
     plan = plan_digest(episodes, covered, day, settings.dedupe_window_days)
-    path = settings.digests_dir / f"{day.isoformat()}.md"
     write_digest(path, day, plan)
     save_covered(
         settings.covered_topics_file,

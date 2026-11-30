@@ -9,6 +9,14 @@ dedupe_window_days: 7
 chunk_chars: 12000
 chunk_overlap: 500
 
+# Box only. GitHub Actions leaves these false so transcript text is never
+# written on the runner. ./run_daily.sh passes --save-transcripts.
+save_transcripts: false
+transcripts_dir: transcripts
+extract_frames: false
+max_frames: 6
+frame_height: 480
+
 digests_dir: digests
 state_file: state/seen.json
 covered_topics_file: state/covered_topics.json

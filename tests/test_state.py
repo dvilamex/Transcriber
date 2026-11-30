@@ -75,3 +75,15 @@ def test_transcript_without_summary_is_resumed_when_a_key_exists():
         action_for(record, now=NOW, max_runs=8, max_days=7, summarize=True, has_llm=True)
         is Action.SUMMARIZE
     )
+    assert (
+        action_for(
+            record,
+            now=NOW,
+            max_runs=8,
+            max_days=7,
+            summarize=False,
+            has_llm=False,
+            missing_local_transcript=True,
+        )
+        is Action.FETCH
+    )
