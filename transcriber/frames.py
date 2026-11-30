@@ -437,40 +437,58 @@ def _frames_from_dir(directory: Path, timestamps: list[float]) -> list[PixelFram
         jpeg = path.read_bytes()
         if not jpeg:
             continue
-        frames.append(PixelFrame(stamp, jpeg, _pixels(path)))
+        try:
+            pixels = _pixels(path)
+        except FrameError as exc:
+            log.warning("skipping unreadable frame %s: %s", path.name, exc)
+            continue
+        frames.append(PixelFrame(stamp, jpeg, pixels))
     return frames
 
 
+def _jpeg_encode_args() -> list[str]:
+    """YouTube serves limited/TV-range YUV. MJPEG refuses that unless the frame is full-range."""
+    return ["-pix_fmt", "yuvj420p", "-strict", "unofficial"]
+
+
 def scene_frames(media: Path, dest: Path, *, threshold: float = 0.3, limit: int = SCENE_LIMIT) -> list[PixelFrame]:
+    """Scene-change stills. Returns [] when ffmpeg fails or the talk has no hard cuts."""
     dest.mkdir(parents=True, exist_ok=True)
-    proc = _run(
-        [
-            "ffmpeg",
-            "-y",
-            "-hide_banner",
-            "-loglevel",
-            "info",
-            "-i",
-            str(media),
-            "-vf",
-            f"select='gt(scene,{threshold})',scale='min(960,iw)':-2,showinfo",
-            "-fps_mode",
-            "vfr",
-            "-frames:v",
-            str(limit),
-            "-q:v",
-            "3",
-            str(dest / "f_%03d.jpg"),
-        ],
-        timeout=900,
-    )
-    frames = _frames_from_dir(dest, _timestamps(proc.stderr))
-    if frames:
-        return frames
-    if proc.returncode != 0:
+    try:
+        proc = _run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "info",
+                "-i",
+                str(media),
+                "-vf",
+                f"select='gt(scene,{threshold})',scale='min(960,iw)':-2:out_range=full,format=yuvj420p,showinfo",
+                "-fps_mode",
+                "vfr",
+                "-frames:v",
+                str(limit),
+                "-q:v",
+                "3",
+                *_jpeg_encode_args(),
+                str(dest / "f_%03d.jpg"),
+            ],
+            timeout=900,
+        )
+    except FrameError as exc:
+        log.warning("scene detection skipped: %s", exc)
+        return []
+    try:
+        frames = _frames_from_dir(dest, _timestamps(proc.stderr))
+    except FrameError as exc:
+        log.warning("scene frames unreadable: %s", exc)
+        return []
+    if not frames and proc.returncode != 0:
         detail = " ".join((proc.stderr or "").split())[-300:]
-        raise FrameError(detail or "scene detection failed")
-    return []
+        log.warning("scene detection produced no frames: %s", detail or "ffmpeg failed")
+    return frames
 
 
 def seek_frames(media: Path, dest: Path, duration: float, fractions: tuple[float, ...] = ()) -> list[PixelFrame]:
@@ -495,20 +513,34 @@ def seek_frames(media: Path, dest: Path, duration: float, fractions: tuple[float
                 str(media),
                 "-frames:v",
                 "1",
+                "-vf",
+                "scale=out_range=full,format=yuvj420p",
                 "-q:v",
                 "3",
+                *_jpeg_encode_args(),
+                "-update",
+                "1",
                 str(target),
             ],
             timeout=60,
         )
-        if proc.returncode != 0 or not target.exists():
+        if proc.returncode != 0 or not target.is_file() or target.stat().st_size == 0:
             continue
-        frames.append(PixelFrame(stamp, target.read_bytes(), _pixels(target)))
+        try:
+            pixels = _pixels(target)
+        except FrameError as exc:
+            log.warning("skipping unreadable seek frame %s: %s", target.name, exc)
+            continue
+        frames.append(PixelFrame(stamp, target.read_bytes(), pixels))
     return frames
 
 
 def collect_candidates(media: Path, work: Path) -> list[PixelFrame]:
-    frames = scene_frames(media, work / "scene")
+    try:
+        frames = scene_frames(media, work / "scene")
+    except FrameError as exc:
+        log.warning("scene detection skipped: %s", exc)
+        frames = []
     duration = media_duration(media)
     if duration >= 30:
         frames.extend(seek_frames(media, work / "seek", duration))

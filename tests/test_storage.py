@@ -134,6 +134,23 @@ def test_link_transcripts_restores_hyphenated_ids(tmp_path):
     assert state["videos"]["6zJIyE-Wy_8"]["transcript_path"] == f"ai-engineer/{name}"
 
 
+def test_no_summarize_leaves_an_existing_digest_unchanged(tmp_path, monkeypatch):
+    fetches = []
+    _patch(monkeypatch, fetches)
+    settings = _settings(tmp_path)
+    settings.digests_dir.mkdir(parents=True)
+    digest = settings.digests_dir / "2026-11-18.md"
+    original = (
+        "# Digest — 2026-11-18\n\n"
+        "**Overview:** already written by the assistant.\n\n"
+        "## Videos\n\n"
+        "- [Cost curve](https://www.youtube.com/watch?v=abcdefghijk) · 20VC\n"
+    )
+    digest.write_text(original, encoding="utf-8")
+    assert run_pipeline(settings, RuntimeEnv(), summarize=False) == 0
+    assert digest.read_text(encoding="utf-8") == original
+
+
 def test_cli_flags_are_optional(monkeypatch):
     seen = {}
 

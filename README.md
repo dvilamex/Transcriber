@@ -141,7 +141,7 @@ Daily, from the repo root, with the venv activated by the script:
 ./run_daily.sh --frames                # also save stills
 ```
 
-`./run_daily.sh` runs `transcriber run --no-summarize --save-transcripts` (default `--limit 20`). It prints a JSON summary and copies it to `local/last_run.json`. `ready_for_digest` is every transcribed video not yet marked. Logs live in `local/logs/` and are deleted after 30 days.
+`./run_daily.sh` runs `transcriber run --no-summarize --save-transcripts` (default `--limit 20`). It prints a JSON summary and copies it to `local/last_run.json`. `ready_for_digest` is every transcribed video not yet marked. Logs live in `local/logs/` and are deleted after 30 days. If `digests/YYYY-MM-DD.md` is already there, the run leaves it alone, so a caveman digest does not gain a stub `## Episodes` section. A missing file is still created.
 
 The assistant reads `transcripts/<channel-slug>/<YYYY-MM-DD>-<videoId>.md` and, when `--frames` was used, `transcripts/<channel-slug>/<YYYY-MM-DD>-<videoId>.frames/manifest.json` plus the JPGs next to it. It writes `digests/YYYY-MM-DD.md` (Overview, themed sections, a `Why it matters` line, then a Videos list). Then:
 

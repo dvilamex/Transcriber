@@ -139,7 +139,7 @@ def run_pipeline(
                 log.warning("failed %s: %s", video.video_id, message)
             save_state(settings.state_file, state)
         if produced:
-            _write_run_digest(settings, produced, now)
+            _write_run_digest(settings, produced, now, summarize=summarize)
             save_state(settings.state_file, state)
     log.info("run finished: %s processed, %s failed", len(produced), failures)
     return 1 if failures or rss_failures else 0
@@ -194,7 +194,7 @@ def process_video_url(
             save_state(settings.state_file, state)
             log.error("%s", message)
             return 1
-        _write_run_digest(settings, [item], now)
+        _write_run_digest(settings, [item], now, summarize=summarize)
         save_state(settings.state_file, state)
     log.info("processed %s (%s)", video.video_id, video.title)
     return 1 if item.get("summary_failed") else 0
@@ -484,8 +484,14 @@ def _save_frames(settings: Settings, env: RuntimeEnv, video: Video, transcript_p
         log.warning("frames skipped for %s: %s", video.video_id, _redact(str(exc), env))
 
 
-def _write_run_digest(settings: Settings, produced: list[dict], now: datetime) -> None:
+def _write_run_digest(settings: Settings, produced: list[dict], now: datetime, *, summarize: bool = True) -> None:
     day = local_today(now)
+    path = settings.digests_dir / f"{day.isoformat()}.md"
+    # The box run (--no-summarize) must not append a stub "## Episodes" onto a
+    # digest the assistant already wrote. Create the file only when it is absent.
+    if path.exists() and not summarize:
+        log.info("digest %s already exists; leaving it unchanged", path)
+        return
     episodes = [
         EpisodeInput(
             video_id=item["video"].video_id,
@@ -499,7 +505,6 @@ def _write_run_digest(settings: Settings, produced: list[dict], now: datetime) -
     ]
     covered = load_covered(settings.covered_topics_file)
     plan = plan_digest(episodes, covered, day, settings.dedupe_window_days)
-    path = settings.digests_dir / f"{day.isoformat()}.md"
     write_digest(path, day, plan)
     save_covered(
         settings.covered_topics_file,

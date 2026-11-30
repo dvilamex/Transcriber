@@ -8,6 +8,7 @@ from transcriber.frames import (
     FrameJudgment,
     PixelFrame,
     choose_frames,
+    collect_candidates,
     download_video,
     extract_video_frames,
     heuristic_judgment,
@@ -184,6 +185,54 @@ def test_scene_detection_finds_a_cut(tmp_path):
     assert len(frames) >= 1
     assert frames[-1].timestamp >= 0.5
     assert len(frames[0].pixels) == 32 * 32 * 3
+
+
+def test_tv_range_clip_without_cuts_uses_seek_fallback(tmp_path):
+    """YouTube 360p is limited-range yuv420p. A talk with no hard cut must still yield JPEGs."""
+    import shutil
+    import subprocess
+
+    if not shutil.which("ffmpeg"):
+        return
+    video = tmp_path / "talk.mp4"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=0x335577:s=160x90:d=2:r=25,format=yuv420p",
+            "-pix_fmt",
+            "yuv420p",
+            "-color_range",
+            "tv",
+            "-colorspace",
+            "bt709",
+            "-color_primaries",
+            "bt709",
+            "-color_trc",
+            "bt709",
+            str(video),
+        ],
+        check=True,
+    )
+    scenes = scene_frames(video, tmp_path / "scene", threshold=0.3)
+    assert scenes == []
+    frames = collect_candidates(video, tmp_path / "work")
+    assert frames
+    assert all(frame.jpeg[:2] == b"\xff\xd8" for frame in frames)
+    stamps = [frame.timestamp for frame in frames]
+    assert max(stamps) > min(stamps)
+
+
+def test_scene_detection_failure_returns_no_frames(tmp_path):
+    bad = tmp_path / "not-a-video.mp4"
+    bad.write_bytes(b"not a video")
+    assert scene_frames(bad, tmp_path / "out") == []
 
 
 def test_extract_writes_manifest_and_deletes_the_download(tmp_path, monkeypatch):
