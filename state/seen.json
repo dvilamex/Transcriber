@@ -1,6 +1,18 @@
 {
   "version": 1,
   "videos": {
+    "-63o0g7JNkE": {
+      "attempts": 0,
+      "channel": "20VC",
+      "channel_id": "UCf0PBRjhf0rF8fWBIxTuoWA",
+      "handle": "@20VC",
+      "published": "2026-12-10T15:00:32+00:00",
+      "status": "skipped_short",
+      "title": "Jensen Huang Grilled by the Senate as Meta Takes Aim at ChatGPT",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/shorts/-63o0g7JNkE",
+      "video_id": "-63o0g7JNkE"
+    },
     "-NFMsM2y0Vk": {
       "attempts": 5,
       "channel": "AI Engineer",
@@ -246,6 +258,18 @@
       "updated_at": "2026-12-10T14:51:53.649381+00:00",
       "url": "https://www.youtube.com/shorts/21nNieRNHdI",
       "video_id": "21nNieRNHdI"
+    },
+    "23R4jYwh1wg": {
+      "attempts": 0,
+      "channel": "20VC",
+      "channel_id": "UCf0PBRjhf0rF8fWBIxTuoWA",
+      "handle": "@20VC",
+      "published": "2026-12-11T06:00:30+00:00",
+      "status": "skipped_short",
+      "title": "Can Too Much Human Feedback Make AI Worse at Reasoning?",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/shorts/23R4jYwh1wg",
+      "video_id": "23R4jYwh1wg"
     },
     "2EyvKdkSy0M": {
       "attempts": 0,
@@ -531,6 +555,18 @@
       "url": "https://www.youtube.com/watch?v=64vUl9k-IAQ",
       "video_id": "64vUl9k-IAQ"
     },
+    "6WZJjbPQ2wE": {
+      "attempts": 0,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "handle": "@TBPNLive",
+      "published": "2026-12-11T19:32:56+00:00",
+      "status": "skipped_short",
+      "title": "The History of CEOs Taking a $1 Salary",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/shorts/6WZJjbPQ2wE",
+      "video_id": "6WZJjbPQ2wE"
+    },
     "6zJIyE-Wy_8": {
       "attempts": 1,
       "channel": "AI Engineer",
@@ -618,7 +654,7 @@
       "published": "2026-11-30T18:45:09+00:00",
       "status": "skipped_short",
       "title": "The biggest red flag in a VC firm?",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/8fMD1wAWthE",
       "video_id": "8fMD1wAWthE"
     },
@@ -988,7 +1024,7 @@
       "published": "2026-12-01T15:44:24+00:00",
       "status": "skipped_short",
       "title": "Early DPI is just NOISE",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/Dvhui0VzJiM",
       "video_id": "Dvhui0VzJiM"
     },
@@ -1198,6 +1234,33 @@
       "url": "https://www.youtube.com/watch?v=JNexz3Tbiu8",
       "video_id": "JNexz3Tbiu8"
     },
+    "JPdD4A_g13U": {
+      "attempts": 0,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "handle": "@TBPNLive",
+      "published": "2026-12-12T04:31:44+00:00",
+      "status": "skipped_short",
+      "title": "Instinct Is Betting It Can Take a 30% Affiliate Fee",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/shorts/JPdD4A_g13U",
+      "video_id": "JPdD4A_g13U"
+    },
+    "JQlsq3XpwN8": {
+      "attempts": 1,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "error": "JQlsq3XpwN8: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=JQlsq3XpwN8! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 502 for https://youtubegpt.ai/api/transcript?v=JQlsq3XpwN8&format=json&lang=en: {\"ok\":false,\"code\":\"node_bad_response\",\"message\":\"The extraction service returned an invalid response.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DJQlsq3XpwN8&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "first_failed_at": "2026-12-12T06:23:14.312791+00:00",
+      "handle": "@TBPNLive",
+      "last_attempt_at": "2026-12-12T06:23:14.312791+00:00",
+      "published": "2026-12-11T21:24:29+00:00",
+      "status": "failed",
+      "title": "Astra 6.3 Launch, Instinct vs Meta, Principal Down Day 9, Jared Sleeper's 2027 Outlook",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/watch?v=JQlsq3XpwN8",
+      "video_id": "JQlsq3XpwN8"
+    },
     "JxMjFeuXS3w": {
       "attempts": 3,
       "channel": "All-In Podcast",
@@ -1334,6 +1397,21 @@
       "url": "https://www.youtube.com/watch?v=L7hEflQAQeg",
       "video_id": "L7hEflQAQeg"
     },
+    "LtETzVqKtOQ": {
+      "attempts": 1,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "error": "LtETzVqKtOQ: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=LtETzVqKtOQ! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 502 for https://youtubegpt.ai/api/transcript?v=LtETzVqKtOQ&format=json&lang=en: {\"ok\":false,\"code\":\"node_bad_response\",\"message\":\"The extraction service returned an invalid response.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DLtETzVqKtOQ&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "first_failed_at": "2026-12-12T06:23:14.312791+00:00",
+      "handle": "@TBPNLive",
+      "last_attempt_at": "2026-12-12T06:23:14.312791+00:00",
+      "published": "2026-12-11T21:57:03+00:00",
+      "status": "failed",
+      "title": "OpenAI Launches GPT-6.3 Astra, Instinct Expands Beyond iMessage | Diet TBPN",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/watch?v=LtETzVqKtOQ",
+      "video_id": "LtETzVqKtOQ"
+    },
     "LuTx7-eGNiI": {
       "attempts": 0,
       "channel": "TBPN",
@@ -1354,7 +1432,7 @@
       "published": "2026-12-09T23:35:09+00:00",
       "status": "skipped_short",
       "title": "A24 Proving to Be a Safe Bet",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/M8xn-Djp3X0",
       "video_id": "M8xn-Djp3X0"
     },
@@ -1480,7 +1558,7 @@
       "published": "2026-12-09T01:34:57+00:00",
       "status": "skipped_short",
       "title": "California Wants to Embed Safety Auditors in AI Companies",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/O1xI7Fw3nDI",
       "video_id": "O1xI7Fw3nDI"
     },
@@ -1800,7 +1878,7 @@
       "published": "2026-12-08T15:00:37+00:00",
       "status": "skipped_short",
       "title": "Why One Buyer Wouldn\u2019t Even Test an Nvidia Rival\u2019s Chip",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/S_BFYJ7uN0w",
       "video_id": "S_BFYJ7uN0w"
     },
@@ -2153,6 +2231,21 @@
       "url": "https://www.youtube.com/watch?v=YHaKaWk2_Os",
       "video_id": "YHaKaWk2_Os"
     },
+    "Ygv9N0p7CL8": {
+      "attempts": 1,
+      "channel": "20VC",
+      "channel_id": "UCf0PBRjhf0rF8fWBIxTuoWA",
+      "error": "Ygv9N0p7CL8: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=Ygv9N0p7CL8! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 502 for https://youtubegpt.ai/api/transcript?v=Ygv9N0p7CL8&format=json&lang=en: {\"ok\":false,\"code\":\"node_bad_response\",\"message\":\"The extraction service returned an invalid response.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DYgv9N0p7CL8&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "first_failed_at": "2026-12-12T06:23:14.312791+00:00",
+      "handle": "@20VC",
+      "last_attempt_at": "2026-12-12T06:23:14.312791+00:00",
+      "published": "2026-12-10T15:00:22+00:00",
+      "status": "failed",
+      "title": "OpenAI Burns $45BN with Flat Revenue | Cognition Raises $3BN at $78BN | Tesla\u2013SpaceX Merger Off",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/watch?v=Ygv9N0p7CL8",
+      "video_id": "Ygv9N0p7CL8"
+    },
     "YjTriVKrMnI": {
       "attempts": 2,
       "channel": "20VC",
@@ -2274,7 +2367,7 @@
       "published": "2026-12-10T06:00:18+00:00",
       "status": "skipped_short",
       "title": "Why Steve Jurvetson Hopes Democrats Get Nothing Done",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/_1jYdrQMfeQ",
       "video_id": "_1jYdrQMfeQ"
     },
@@ -2372,7 +2465,7 @@
       "published": "2026-12-07T19:14:21+00:00",
       "status": "skipped_short",
       "title": "Is Elon Musk Right About What\u2019s Next and Wrong About When?",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/bVuQfDjC9Q0",
       "video_id": "bVuQfDjC9Q0"
     },
@@ -2511,6 +2604,18 @@
       "url": "https://www.youtube.com/watch?v=cjiIvQqN5eI",
       "video_id": "cjiIvQqN5eI"
     },
+    "dvijKFFQpXQ": {
+      "attempts": 0,
+      "channel": "20VC",
+      "channel_id": "UCf0PBRjhf0rF8fWBIxTuoWA",
+      "handle": "@20VC",
+      "published": "2026-12-11T18:01:16+00:00",
+      "status": "skipped_short",
+      "title": "Betting Against Elon is ALWAYS a mistake",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/shorts/dvijKFFQpXQ",
+      "video_id": "dvijKFFQpXQ"
+    },
     "eDcl39CSikc": {
       "attempts": 0,
       "channel": "TBPN",
@@ -2550,6 +2655,18 @@
       "updated_at": "2026-12-03T15:18:50.034941+00:00",
       "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
       "video_id": "f-D4266zN_U"
+    },
+    "f2ggO4X6z_I": {
+      "attempts": 0,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "handle": "@TBPNLive",
+      "published": "2026-12-11T00:35:44+00:00",
+      "status": "skipped_short",
+      "title": "Mr. Beast's Private Prison",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/shorts/f2ggO4X6z_I",
+      "video_id": "f2ggO4X6z_I"
     },
     "fN3ldfM5tbc": {
       "attempts": 0,
@@ -2810,7 +2927,7 @@
       "published": "2026-12-04T06:00:33+00:00",
       "status": "skipped_short",
       "title": "Agents Will Change SaaS FOREVER",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/jEMDrKTcQKg",
       "video_id": "jEMDrKTcQKg"
     },
@@ -3123,6 +3240,33 @@
       "url": "https://www.youtube.com/shorts/omD70Gdw6BY",
       "video_id": "omD70Gdw6BY"
     },
+    "otUSx1nQLl8": {
+      "attempts": 0,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "handle": "@TBPNLive",
+      "published": "2026-12-11T20:32:02+00:00",
+      "status": "skipped_short",
+      "title": "The King of Christmas Is at War",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/shorts/otUSx1nQLl8",
+      "video_id": "otUSx1nQLl8"
+    },
+    "oyf4HHrX6Og": {
+      "attempts": 1,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "error": "oyf4HHrX6Og: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=oyf4HHrX6Og! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 502 for https://youtubegpt.ai/api/transcript?v=oyf4HHrX6Og&format=json&lang=en: {\"ok\":false,\"code\":\"node_bad_response\",\"message\":\"The extraction service returned an invalid response.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Doyf4HHrX6Og&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "first_failed_at": "2026-12-12T06:23:14.312791+00:00",
+      "handle": "@TBPNLive",
+      "last_attempt_at": "2026-12-12T06:23:14.312791+00:00",
+      "published": "2026-12-11T00:46:22+00:00",
+      "status": "failed",
+      "title": "Dow Plunges Nearly 1,600 Points, Elon\u2019s Path to a $1T Payday, Skydance\u2019s Deal Spree | Diet TBPN",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/watch?v=oyf4HHrX6Og",
+      "video_id": "oyf4HHrX6Og"
+    },
     "pWFpTDLY7bA": {
       "attempts": 0,
       "channel": "20VC",
@@ -3250,17 +3394,17 @@
       "video_id": "r7Vn17rFiK4"
     },
     "rKFq2ua433A": {
-      "attempts": 1,
+      "attempts": 2,
       "channel": "TBPN",
       "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
       "error": "rKFq2ua433A: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=rKFq2ua433A! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 502 for https://youtubegpt.ai/api/transcript?v=rKFq2ua433A&format=json&lang=en: {\"ok\":false,\"code\":\"node_bad_response\",\"message\":\"The extraction service returned an invalid response.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DrKFq2ua433A&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
       "first_failed_at": "2026-12-10T14:51:53.649381+00:00",
       "handle": "@TBPNLive",
-      "last_attempt_at": "2026-12-10T14:51:53.649381+00:00",
+      "last_attempt_at": "2026-12-12T06:23:14.312791+00:00",
       "published": "2026-12-09T23:30:41+00:00",
       "status": "failed",
       "title": "Cloudflare Denies Breach Rumors, Perfect Raises $70M, The Rise of AI-Generated Media | Diet TBPN",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/watch?v=rKFq2ua433A",
       "video_id": "rKFq2ua433A"
     },
@@ -3361,6 +3505,21 @@
       "updated_at": "2026-12-01T14:59:13.958456+00:00",
       "url": "https://www.youtube.com/watch?v=tiAhNtmTr3g",
       "video_id": "tiAhNtmTr3g"
+    },
+    "ttFp9jhXoFA": {
+      "attempts": 1,
+      "channel": "TBPN",
+      "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+      "error": "ttFp9jhXoFA: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=ttFp9jhXoFA! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 502 for https://youtubegpt.ai/api/transcript?v=ttFp9jhXoFA&format=json&lang=en: {\"ok\":false,\"code\":\"node_bad_response\",\"message\":\"The extraction service returned an invalid response.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DttFp9jhXoFA&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "first_failed_at": "2026-12-12T06:23:14.312791+00:00",
+      "handle": "@TBPNLive",
+      "last_attempt_at": "2026-12-12T06:23:14.312791+00:00",
+      "published": "2026-12-10T21:14:43+00:00",
+      "status": "failed",
+      "title": "Market Nukes (Again), USD Surges, Lobster Salad, The Pyramid of Dimon, Jensen's BACK (in Congress)",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
+      "url": "https://www.youtube.com/watch?v=ttFp9jhXoFA",
+      "video_id": "ttFp9jhXoFA"
     },
     "u-Gy1PQ4dYw": {
       "attempts": 1,
@@ -3471,7 +3630,7 @@
       "published": "2026-12-09T21:34:33+00:00",
       "status": "skipped_short",
       "title": "Meta's Fake Events Tier List",
-      "updated_at": "2026-12-10T14:51:53.649381+00:00",
+      "updated_at": "2026-12-12T06:23:14.312791+00:00",
       "url": "https://www.youtube.com/shorts/vqai8mA_KwU",
       "video_id": "vqai8mA_KwU"
     },
