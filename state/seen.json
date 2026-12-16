@@ -9,7 +9,7 @@
       "published": "2026-12-10T15:00:32+00:00",
       "status": "skipped_short",
       "title": "Jensen Huang Grilled by the Senate as Meta Takes Aim at ChatGPT",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/-63o0g7JNkE",
       "video_id": "-63o0g7JNkE"
     },
@@ -21,7 +21,7 @@
       "published": "2026-12-14T18:18:44+00:00",
       "status": "skipped_short",
       "title": "What will AI actually look like next year?",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/-8I-Vfmd66Q",
       "video_id": "-8I-Vfmd66Q"
     },
@@ -122,7 +122,7 @@
       "published": "2026-12-15T20:15:11+00:00",
       "status": "skipped_short",
       "title": "AI Labs Will Stop Releasing Their Best Models",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/07CPHWmm988",
       "video_id": "07CPHWmm988"
     },
@@ -134,7 +134,7 @@
       "published": "2026-12-16T03:34:08+00:00",
       "status": "skipped_short",
       "title": "Apple Is Now in Complete Denial About AI",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/0BBbS5B0A-4",
       "video_id": "0BBbS5B0A-4"
     },
@@ -298,7 +298,7 @@
       "published": "2026-12-01T19:23:58+00:00",
       "status": "skipped_short",
       "title": "Why AI Will Speed Up AI Research",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/1n2Ia2WWM84",
       "video_id": "1n2Ia2WWM84"
     },
@@ -310,7 +310,7 @@
       "published": "2026-12-03T21:13:33+00:00",
       "status": "skipped_short",
       "title": "How Would AI Actually Take Over the World?",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/21nNieRNHdI",
       "video_id": "21nNieRNHdI"
     },
@@ -322,7 +322,7 @@
       "published": "2026-12-11T06:00:30+00:00",
       "status": "skipped_short",
       "title": "Can Too Much Human Feedback Make AI Worse at Reasoning?",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/23R4jYwh1wg",
       "video_id": "23R4jYwh1wg"
     },
@@ -334,7 +334,7 @@
       "published": "2026-12-07T19:52:08+00:00",
       "status": "skipped_short",
       "title": "AI Labs Are Hiding How Powerful Their Models Really Are",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/2EyvKdkSy0M",
       "video_id": "2EyvKdkSy0M"
     },
@@ -479,7 +479,7 @@
       "published": "2026-12-14T18:35:08+00:00",
       "status": "skipped_short",
       "title": "Human Comedy V.S. Chat Bot Jokes",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/42-rkUK-uYQ",
       "video_id": "42-rkUK-uYQ"
     },
@@ -626,6 +626,22 @@
       "url": "https://www.youtube.com/shorts/5iSYPTFOeiU",
       "video_id": "5iSYPTFOeiU"
     },
+    "5jxA7FRxFso": {
+      "channel": "AI Engineer",
+      "channel_id": "UCLKPca3kwwd-B59HNr-_lvA",
+      "duration_seconds": 1005,
+      "error": null,
+      "handle": "@aiDotEngineer",
+      "language": "en",
+      "published": "2026-12-16T14:00:25+00:00",
+      "status": "transcribed",
+      "summary_status": "skipped",
+      "title": "Build Your First Kiro Crew App \u2014 Arundeep Nagaraj & Dan Kiuna, AWS",
+      "transcript_source": "ytconverter",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
+      "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
+      "video_id": "5jxA7FRxFso"
+    },
     "5sfQGmnZTfc": {
       "attempts": 0,
       "channel": "20VC",
@@ -634,7 +650,7 @@
       "published": "2026-12-15T06:00:36+00:00",
       "status": "skipped_short",
       "title": "How Factory Built a Clari Alternative With AI in 35 Minutes",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/5sfQGmnZTfc",
       "video_id": "5sfQGmnZTfc"
     },
@@ -661,7 +677,7 @@
       "published": "2026-12-11T19:32:56+00:00",
       "status": "skipped_short",
       "title": "The History of CEOs Taking a $1 Salary",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/6WZJjbPQ2wE",
       "video_id": "6WZJjbPQ2wE"
     },
@@ -783,14 +799,18 @@
       "attempts": 1,
       "channel": "AI Engineer",
       "channel_id": "UCLKPca3kwwd-B59HNr-_lvA",
-      "error": "8DEN90VhnRo: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=8DEN90VhnRo! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 403 for https://youtubegpt.ai/api/transcript?v=8DEN90VhnRo&format=json&lang=en: {\"ok\":false,\"code\":\"access_denied\",\"message\":\"Direct API access is closed. Reload the website and enable cookies to continue.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D8DEN90VhnRo&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "duration_seconds": 1005,
+      "error": null,
       "first_failed_at": "2026-12-16T06:20:50.044226+00:00",
       "handle": "@aiDotEngineer",
+      "language": "en",
       "last_attempt_at": "2026-12-16T06:20:50.044226+00:00",
       "published": "2026-12-15T14:00:21+00:00",
-      "status": "failed",
+      "status": "transcribed",
+      "summary_status": "skipped",
       "title": "Warning: This Pull Request Contains Graphic Content \u2014 Stephen Chin & Cassandra Chin",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "transcript_source": "ytconverter",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/watch?v=8DEN90VhnRo",
       "video_id": "8DEN90VhnRo"
     },
@@ -1043,7 +1063,7 @@
       "published": "2026-12-12T19:34:19+00:00",
       "status": "skipped_short",
       "title": "Lobster Salad Controversy",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/C43DoeRn4k4",
       "video_id": "C43DoeRn4k4"
     },
@@ -1231,7 +1251,7 @@
       "published": "2026-12-04T19:26:00+00:00",
       "status": "skipped_short",
       "title": "Say the US Wins the AI Race. Then What?",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/ESTdF_XFAYM",
       "video_id": "ESTdF_XFAYM"
     },
@@ -1348,7 +1368,7 @@
       "published": "2026-12-02T01:00:18+00:00",
       "status": "skipped_short",
       "title": "This Company HIRED a Hacker!",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/Guhsg9578VM",
       "video_id": "Guhsg9578VM"
     },
@@ -1360,7 +1380,7 @@
       "published": "2026-12-12T20:00:22+00:00",
       "status": "skipped_short",
       "title": "AI labs shouldn\u2019t get to keep the best AI for themselves",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/HcaejOboGlk",
       "video_id": "HcaejOboGlk"
     },
@@ -1449,7 +1469,7 @@
       "published": "2026-12-12T04:31:44+00:00",
       "status": "skipped_short",
       "title": "Instinct Is Betting It Can Take a 30% Affiliate Fee",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/JPdD4A_g13U",
       "video_id": "JPdD4A_g13U"
     },
@@ -1471,6 +1491,18 @@
       "updated_at": "2026-12-15T10:35:24.824357+00:00",
       "url": "https://www.youtube.com/watch?v=JQlsq3XpwN8",
       "video_id": "JQlsq3XpwN8"
+    },
+    "JUIPQAX_R8U": {
+      "attempts": 0,
+      "channel": "20VC",
+      "channel_id": "UCf0PBRjhf0rF8fWBIxTuoWA",
+      "handle": "@20VC",
+      "published": "2026-12-16T13:26:09+00:00",
+      "status": "skipped_short",
+      "title": "Why Harvey and Legora Are Spending Big on Sports Ads",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
+      "url": "https://www.youtube.com/shorts/JUIPQAX_R8U",
+      "video_id": "JUIPQAX_R8U"
     },
     "JxMjFeuXS3w": {
       "attempts": 3,
@@ -1569,14 +1601,18 @@
       "attempts": 1,
       "channel": "TBPN",
       "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
-      "error": "KDB5QoP3V3Q: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=KDB5QoP3V3Q! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 403 for https://youtubegpt.ai/api/transcript?v=KDB5QoP3V3Q&format=json&lang=en: {\"ok\":false,\"code\":\"access_denied\",\"message\":\"Direct API access is closed. Reload the website and enable cookies to continue.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DKDB5QoP3V3Q&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "duration_seconds": 1004,
+      "error": null,
       "first_failed_at": "2026-12-16T06:20:50.044226+00:00",
       "handle": "@TBPNLive",
+      "language": "en",
       "last_attempt_at": "2026-12-16T06:20:50.044226+00:00",
       "published": "2026-12-15T21:32:35+00:00",
-      "status": "failed",
+      "status": "transcribed",
+      "summary_status": "skipped",
       "title": "Skydiving into Mar-a-Lago, Warren Buffett's Will, Chipotle Cooked, Stolen Cows",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "transcript_source": "ytconverter",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/watch?v=KDB5QoP3V3Q",
       "video_id": "KDB5QoP3V3Q"
     },
@@ -1740,7 +1776,7 @@
       "published": "2026-12-05T18:39:58+00:00",
       "status": "skipped_short",
       "title": "Chamath: Nvidia May Never Be the Same, Even With Jensen Back",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/NC4olbz1JXk",
       "video_id": "NC4olbz1JXk"
     },
@@ -1812,7 +1848,7 @@
       "published": "2026-12-14T23:33:33+00:00",
       "status": "skipped_short",
       "title": "Why Collector Car Dealers Can't Be Trusted",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/OSUE75w7bho",
       "video_id": "OSUE75w7bho"
     },
@@ -1920,7 +1956,7 @@
       "published": "2026-12-07T17:19:38+00:00",
       "status": "skipped_short",
       "title": "Jason Calacanis: The \u201cBank of Jensen\u201d Is Back in Business",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/PKikBY9h5JA",
       "video_id": "PKikBY9h5JA"
     },
@@ -1932,7 +1968,7 @@
       "published": "2026-11-02T19:30:23+00:00",
       "status": "skipped_short",
       "title": "Robotics Has No Internet to Pre-Train On | Josh Gao, Mecka",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/PLXsY-jPW6U",
       "video_id": "PLXsY-jPW6U"
     },
@@ -1956,7 +1992,7 @@
       "published": "2026-12-10T19:18:37+00:00",
       "status": "skipped_short",
       "title": "The Fix for the AI Race: Make Losing Less Scary",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/QGT3zR8XKfg",
       "video_id": "QGT3zR8XKfg"
     },
@@ -2151,7 +2187,7 @@
       "published": "2026-12-08T15:00:37+00:00",
       "status": "skipped_short",
       "title": "Why One Buyer Wouldn\u2019t Even Test an Nvidia Rival\u2019s Chip",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/S_BFYJ7uN0w",
       "video_id": "S_BFYJ7uN0w"
     },
@@ -2186,14 +2222,18 @@
       "attempts": 1,
       "channel": "TBPN",
       "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
-      "error": "TBQ0RvYxp7g: youtube-transcript-api: RequestBlocked: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=TBQ0RvYxp7g! This is most likely caused by: YouTube is blocking requests from your IP. This usually is due to one of the following reasons: - You have done too many requests and your IP has been blocked by YouTube - You ar; yt-dlp: default: no English captions; android: no English captions; android_sdkless: no English captions; tv_embedded: no English captions; mediaconnect: no English captions; youtubegpt: HTTP 403 for https://youtubegpt.ai/api/transcript?v=TBQ0RvYxp7g&format=json&lang=en: {\"ok\":false,\"code\":\"access_denied\",\"message\":\"Direct API access is closed. Reload the website and enable cookies to continue.\"}; ytconverter: HTTP 502 for https://youtubetextconverter.com/api/public/v1/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DTBQ0RvYxp7g&format=json&lang=en: { \"error\": { \"code\": \"video_unavailable\", \"message\": \"YouTube did not give us this video: This video is unavailable\" } }",
+      "duration_seconds": 1003,
+      "error": null,
       "first_failed_at": "2026-12-16T06:20:50.044226+00:00",
       "handle": "@TBPNLive",
+      "language": "en",
       "last_attempt_at": "2026-12-16T06:20:50.044226+00:00",
       "published": "2026-12-16T00:11:36+00:00",
-      "status": "failed",
+      "status": "transcribed",
+      "summary_status": "skipped",
       "title": "Trump Hosts Tech Titans at Mar-a-Lago, Skydive Reactions, Warren Buffett\u2019s Will | Diet TBPN",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "transcript_source": "ytconverter",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/watch?v=TBQ0RvYxp7g",
       "video_id": "TBQ0RvYxp7g"
     },
@@ -2344,7 +2384,7 @@
       "published": "2026-12-14T19:00:36+00:00",
       "status": "skipped_short",
       "title": "Why AI Chips and Space Tech Are Catching Investors\u2019 Attention",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/UM5ho3icOfY",
       "video_id": "UM5ho3icOfY"
     },
@@ -2390,7 +2430,7 @@
       "published": "2026-11-03T16:00:19+00:00",
       "status": "skipped_short",
       "title": "The CEO Habit That Gets People to Tell You the Truth | Chase Lochmiller, Crusoe",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/UshLbshJEQg",
       "video_id": "UshLbshJEQg"
     },
@@ -2448,7 +2488,7 @@
       "published": "2026-11-02T16:00:39+00:00",
       "status": "skipped_short",
       "title": "Should Every CEO Hire a Coach? Crusoe\u2019s CEO Says Yes | Chase Lochmiller",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/W8MfWS8jCG4",
       "video_id": "W8MfWS8jCG4"
     },
@@ -2535,7 +2575,7 @@
       "published": "2026-11-02T10:00:28+00:00",
       "status": "skipped_short",
       "title": "The Shift in European Defense Procurement is Structural | Uwe Horstmann, Stark",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/XYNP_3ms0Ig",
       "video_id": "XYNP_3ms0Ig"
     },
@@ -2562,7 +2602,7 @@
       "published": "2026-12-08T00:30:08+00:00",
       "status": "skipped_short",
       "title": "Databricks CEO: Companies Are Afraid to Unleash AI",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/Y90vhs_35ZI",
       "video_id": "Y90vhs_35ZI"
     },
@@ -2662,7 +2702,7 @@
       "published": "2026-10-29T17:59:20+00:00",
       "status": "skipped_short",
       "title": "The buyer is a general. The customer is a staff sergeant. | Uwe Horstmann, Stark",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/Z6l61F9K-d8",
       "video_id": "Z6l61F9K-d8"
     },
@@ -2741,9 +2781,21 @@
       "published": "2026-12-10T06:00:18+00:00",
       "status": "skipped_short",
       "title": "Why Steve Jurvetson Hopes Democrats Get Nothing Done",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/_1jYdrQMfeQ",
       "video_id": "_1jYdrQMfeQ"
+    },
+    "_2cn92NEgAA": {
+      "attempts": 0,
+      "channel": "20VC",
+      "channel_id": "UCf0PBRjhf0rF8fWBIxTuoWA",
+      "handle": "@20VC",
+      "published": "2026-12-15T15:00:52+00:00",
+      "status": "skipped_short",
+      "title": "Why Factory\u2019s CRO Stopped Asking Sales Reps About Their Biggest Deal",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
+      "url": "https://www.youtube.com/shorts/_2cn92NEgAA",
+      "video_id": "_2cn92NEgAA"
     },
     "_7D2xRTjLbg": {
       "attempts": 0,
@@ -2753,7 +2805,7 @@
       "published": "2026-12-12T16:30:21+00:00",
       "status": "skipped_short",
       "title": "Jason Calacanis on Anthropic: \u201cI don\u2019t trust them. They\u2019re using fear tactics to stop open source.\u201d",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/_7D2xRTjLbg",
       "video_id": "_7D2xRTjLbg"
     },
@@ -2867,7 +2919,7 @@
       "published": "2026-12-07T19:14:21+00:00",
       "status": "skipped_short",
       "title": "Is Elon Musk Right About What\u2019s Next and Wrong About When?",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/bVuQfDjC9Q0",
       "video_id": "bVuQfDjC9Q0"
     },
@@ -2919,7 +2971,7 @@
       "published": "2026-12-02T20:30:11+00:00",
       "status": "skipped_short",
       "title": "Hackers Have a MAJOR Advantage With AI Agents: Databricks CEO",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/cDUoMi-If28",
       "video_id": "cDUoMi-If28"
     },
@@ -2931,7 +2983,7 @@
       "published": "2026-12-15T03:32:39+00:00",
       "status": "skipped_short",
       "title": "The Rise of the Twitch Streamer Game Dev",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/cS9JaEHv1KA",
       "video_id": "cS9JaEHv1KA"
     },
@@ -3018,6 +3070,38 @@
       "url": "https://www.youtube.com/watch?v=cjiIvQqN5eI",
       "video_id": "cjiIvQqN5eI"
     },
+    "cvQpGNXe4kw": {
+      "channel": "All-In Podcast",
+      "channel_id": "UCESLZhusAkFfsNsApnjF_Cg",
+      "duration_seconds": 1003,
+      "error": null,
+      "handle": "@allin",
+      "language": "en",
+      "published": "2026-12-16T17:00:35+00:00",
+      "status": "transcribed",
+      "summary_status": "skipped",
+      "title": "Andy Jassy: Amazon's AI Buildout, $1T AWS, Open Source, NYC vs Amazon & the Data Center Fight",
+      "transcript_source": "ytconverter",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
+      "url": "https://www.youtube.com/watch?v=cvQpGNXe4kw",
+      "video_id": "cvQpGNXe4kw"
+    },
+    "d9EXwn1Eshs": {
+      "channel": "AI Engineer",
+      "channel_id": "UCLKPca3kwwd-B59HNr-_lvA",
+      "duration_seconds": 1005,
+      "error": null,
+      "handle": "@aiDotEngineer",
+      "language": "en",
+      "published": "2026-12-16T20:00:29+00:00",
+      "status": "transcribed",
+      "summary_status": "skipped",
+      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI \u2014 Taylor Luttrell-Williams, Sonar",
+      "transcript_source": "ytconverter",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
+      "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+      "video_id": "d9EXwn1Eshs"
+    },
     "dhlpFrzDyoU": {
       "attempts": 1,
       "channel": "AI Engineer",
@@ -3045,7 +3129,7 @@
       "published": "2026-12-11T18:01:16+00:00",
       "status": "skipped_short",
       "title": "Betting Against Elon is ALWAYS a mistake",
-      "updated_at": "2026-12-15T10:35:24.824357+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/dvijKFFQpXQ",
       "video_id": "dvijKFFQpXQ"
     },
@@ -3275,7 +3359,7 @@
       "published": "2026-12-05T16:00:15+00:00",
       "status": "skipped_short",
       "title": "David Friedberg: Politicians Want to Seize AI Because It Threatens the Power of \u201cThe State\u201d",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/i7vcSC_fz1s",
       "video_id": "i7vcSC_fz1s"
     },
@@ -3514,7 +3598,7 @@
       "published": "2026-12-06T16:30:39+00:00",
       "status": "skipped_short",
       "title": "Jason Calacanis: Put Your Politics Aside, America Needs Jensen",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/kikUN3UGO20",
       "video_id": "kikUN3UGO20"
     },
@@ -3526,7 +3610,7 @@
       "published": "2026-12-09T16:00:15+00:00",
       "status": "skipped_short",
       "title": "AI Labs Are Hiding Their Best Models to Build Better Ones",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/lF3RKmMJhHI",
       "video_id": "lF3RKmMJhHI"
     },
@@ -3557,7 +3641,7 @@
       "published": "2026-12-14T20:01:12+00:00",
       "status": "skipped_short",
       "title": "\u201cYikes\u201d: Chamath Explains Why the Smart Money is Starting to Panic About AI",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/lzlI-O3it9c",
       "video_id": "lzlI-O3it9c"
     },
@@ -3569,7 +3653,7 @@
       "published": "2026-12-05T20:01:08+00:00",
       "status": "skipped_short",
       "title": "The two ways we could lose control to AI - Ege Erdil",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/mBu_db35RcI",
       "video_id": "mBu_db35RcI"
     },
@@ -3608,7 +3692,7 @@
       "published": "2026-12-06T18:56:48+00:00",
       "status": "skipped_short",
       "title": "Pausing AI now probably won't help alignment - Ege Erdil",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/msX_xrSKo0Y",
       "video_id": "msX_xrSKo0Y"
     },
@@ -3620,7 +3704,7 @@
       "published": "2026-10-30T15:00:17+00:00",
       "status": "skipped_short",
       "title": "Why Crusoe\u2019s CEO Isn\u2019t Worried About Competitors | Chase Lochmiller",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/mv9NH2HTthU",
       "video_id": "mv9NH2HTthU"
     },
@@ -3683,7 +3767,7 @@
       "published": "2026-12-15T22:33:48+00:00",
       "status": "skipped_short",
       "title": "Bring Your Own Beast Situation",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/oFUxB_zLULs",
       "video_id": "oFUxB_zLULs"
     },
@@ -3737,7 +3821,7 @@
       "published": "2026-12-11T20:32:02+00:00",
       "status": "skipped_short",
       "title": "The King of Christmas Is at War",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/otUSx1nQLl8",
       "video_id": "otUSx1nQLl8"
     },
@@ -3819,7 +3903,7 @@
       "published": "2026-12-05T21:30:30+00:00",
       "status": "skipped_short",
       "title": "The Programming Language That Verified the Riemann Proof - Adam Marblestone",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/q89YH3uDUY8",
       "video_id": "q89YH3uDUY8"
     },
@@ -3843,7 +3927,7 @@
       "published": "2026-11-05T19:15:27+00:00",
       "status": "skipped_short",
       "title": "Waymo-fying People: The Egocentric Data Bet | Josh Gao, Mecka",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/qGZdj0ygD9s",
       "video_id": "qGZdj0ygD9s"
     },
@@ -3870,7 +3954,7 @@
       "published": "2026-10-30T09:00:21+00:00",
       "status": "skipped_short",
       "title": "Why Stark builds the factory before the prototype is done | Johannes Schaback",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/qwgiMe4SwF4",
       "video_id": "qwgiMe4SwF4"
     },
@@ -3882,7 +3966,7 @@
       "published": "2026-12-01T19:00:08+00:00",
       "status": "skipped_short",
       "title": "CrowdStrike CEO: AI Agent Swarms Can Compromise a Company in Three Hours",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/r7Vn17rFiK4",
       "video_id": "r7Vn17rFiK4"
     },
@@ -3929,7 +4013,7 @@
       "published": "2026-12-14T02:28:03+00:00",
       "status": "skipped_short",
       "title": "Friedberg: \u201cIf they do this, the US is over.\u201d",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/sxvrIaZaNa4",
       "video_id": "sxvrIaZaNa4"
     },
@@ -3953,7 +4037,7 @@
       "published": "2026-12-02T21:52:02+00:00",
       "status": "skipped_short",
       "title": "Why do so many people still doubt AI? - Ege Erdil",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/t6p1rKll2BM",
       "video_id": "t6p1rKll2BM"
     },
@@ -3977,7 +4061,7 @@
       "published": "2026-10-29T20:00:12+00:00",
       "status": "skipped_short",
       "title": "How Crusoe\u2019s CEO Runs Welders and AI Researchers | Chase Lochmiller, Crusoe",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/tPs3gJbTtmk",
       "video_id": "tPs3gJbTtmk"
     },
@@ -4116,7 +4200,7 @@
       "published": "2026-12-12T22:30:22+00:00",
       "status": "skipped_short",
       "title": "David Sacks: \u201cThere's a very high chance of there actually being a trade war next year.\u201d",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/unSwfBnLDkU",
       "video_id": "unSwfBnLDkU"
     },
@@ -4167,7 +4251,7 @@
       "published": "2026-11-03T20:45:07+00:00",
       "status": "skipped_short",
       "title": "Mecka\u2019s Founders Came From Cloud Kitchens and Crypto, Not Robotics",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/wVXczLJ1cgI",
       "video_id": "wVXczLJ1cgI"
     },
@@ -4331,7 +4415,7 @@
       "published": "2026-12-11T16:30:35+00:00",
       "status": "skipped_short",
       "title": "Would it really be that bad if AI replaced us? - Ege Erdil",
-      "updated_at": "2026-12-16T06:20:50.044226+00:00",
+      "updated_at": "2026-12-16T21:31:47.914909+00:00",
       "url": "https://www.youtube.com/shorts/zuZvZBu6YiA",
       "video_id": "zuZvZBu6YiA"
     }
